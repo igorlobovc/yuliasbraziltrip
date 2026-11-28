@@ -41,7 +41,7 @@
 
 <script>
 const buttons=[...document.querySelectorAll('.nav button')],views=[...document.querySelectorAll('.view')];
-function show(id){if(!views.some(v=>v.id===id))return;buttons.forEach(b=>b.classList.toggle('on',b.dataset.tab===id));views.forEach(v=>v.classList.toggle('on',v.id===id));window.scrollTo({top:document.querySelector('.nav').offsetTop-4,behavior:'smooth'})}
+function show(id,scrollToNav=false){const target=views.find(v=>v.id===id);if(!target)return;buttons.forEach(b=>{const active=b.dataset.tab===id;b.classList.toggle('on',active);b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1});views.forEach(v=>{const active=v===target;v.classList.toggle('on',active);v.setAttribute('aria-hidden',String(!active))});if(scrollToNav)document.querySelector('.nav')?.scrollIntoView({behavior:'smooth',block:'start'})}
 buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
-document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.jump)));
+document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.jump,true)));
 </script></body></html>
